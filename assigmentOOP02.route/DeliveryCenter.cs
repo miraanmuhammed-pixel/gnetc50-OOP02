@@ -4,6 +4,8 @@ public class DeliveryCenter
 {
     private Shipment[] _shipments = new Shipment[10];
         public string CenterName { get; set; }
+        public Driver? AssignedDriver { get; set; }
+
 
         public DeliveryCenter(string centerName)
         {
@@ -83,6 +85,7 @@ public class DeliveryCenter
         public void PrintAllShipments()
         {
             Console.WriteLine($"\n=== Shipments in {CenterName} ===");
+            Console.WriteLine($"Driver: {(AssignedDriver != null ? AssignedDriver.FullName : "Unassigned")}");
             bool hasShipments = false;
 
             for (int i = 0; i < _shipments.Length; i++)

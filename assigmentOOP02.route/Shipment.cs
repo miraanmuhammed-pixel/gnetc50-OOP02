@@ -88,6 +88,21 @@ public class Shipment
             Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
+        
+     
+        public void UpdateWeight(decimal newWeight)
+        {
+            if (newWeight > 0)
+                Weight = newWeight;
+        }
+
+      
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            if (newWeight > 0 && extraPackingWeight >= 0)
+                Weight = newWeight + extraPackingWeight;
+        }
+
     }
 //===
    

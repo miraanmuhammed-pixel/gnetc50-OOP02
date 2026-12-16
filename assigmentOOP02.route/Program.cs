@@ -163,7 +163,68 @@ class Program
             //
             // // 10. Print remaining shipments
             // center.PrintAllShipments();
+            
      
+        #endregion
+
+        #region q4 assihment3
+
+        // a. Create a Driver
+        Driver driver = new Driver(101, "Ahmed Mohamed", "01000000000");
+
+        // b. Create a DeliveryCenter
+        DeliveryCenter center = new DeliveryCenter("Cairo Main Hub");
+
+        // c. Assign the Driver to the DeliveryCenter
+        center.AssignedDriver = driver;
+
+        // Addresses
+        DeliveryAddress addr1 = new DeliveryAddress("Cairo", "Nasr City", 15);
+        DeliveryAddress addr2 = new DeliveryAddress("Giza", "Dokki", 8);
+        DeliveryAddress addr3 = new DeliveryAddress("Dubai", "Marina", 22);
+
+        // d, e, f. Create Standard, Express, and International Shipments
+        StandardShipment s1 = new StandardShipment("SH001", "Laptop", 3m, 80m, addr1);
+        ExpressShipment s2 = new ExpressShipment("SH002", "Mobile Phone", 2m, 100m, addr2, 50m);
+        InternationalShipment s3 = new InternationalShipment("SH003", "Documents", 1m, 150m, addr3, "UAE", 120m);
+
+        // g. Add all shipments to the DeliveryCenter
+        center.AddShipment(s1);
+        center.AddShipment(s2);
+        center.AddShipment(s3);
+
+        // h. Print all shipments using PrintAllShipments()
+        center.PrintAllShipments();
+
+        // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment
+        Console.WriteLine("\n=== Using DeliveryHelper ===");
+        DeliveryHelper.PrintShipmentDetails(s1);
+        DeliveryHelper.PrintShipmentDetails(s2);
+        DeliveryHelper.PrintShipmentDetails(s3);
+
+        // j. Demonstrate both versions of UpdateWeight()
+        s1.UpdateWeight(4m);
+        s2.UpdateWeight(2.5m, 0.5m);
+
+        // k. Build a Shipment[] holding mixed types and print all of them in a loop
+        Console.WriteLine("\n=== Mixed Array Polymorphism Loop ===");
+        Shipment[] mixedShipments = { s1, s2, s3 };
+        foreach (Shipment s in mixedShipments)
+        {
+            s.PrintShipment();
+            Console.WriteLine("---------------------------------");
+        }
+
+        // l. Demonstrate the sealed class and sealed method
+        CompletedShipment completed = new CompletedShipment("SH004", "Books", 5m, 60m, addr1, DateTime.Now);
+        completed.PrintShipment();
+        Console.WriteLine("---------------------------------");
+
+        PriorityInternationalShipment priorityIntl = new PriorityInternationalShipment("SH005", "Medical Kit", 2m, 200m, addr3, "Germany", 150m);
+        priorityIntl.GenerateCustomsReport();
+   
+
+
         #endregion
     }
 }
