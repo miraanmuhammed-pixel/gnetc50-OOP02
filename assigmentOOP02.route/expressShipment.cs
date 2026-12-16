@@ -1,6 +1,6 @@
 namespace assigmentOOP02.route;
 
-public class ExpressShipment:Shipment
+public class ExpressShipment : Shipment, ITrackable, IInsurable
 {
     private decimal _extraFee;
 
@@ -27,7 +27,23 @@ public class ExpressShipment:Shipment
 
     public override void PrintShipment()
     {
-        base.PrintShipment();
+        Console.WriteLine($"[{GetType().Name}]");
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight} KG");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         Console.WriteLine($"Extra Fee: {ExtraFee} EGP");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+    }
+
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} is Out for Delivery.";
+    }
+
+    public decimal CalculateInsurance()
+    {
+        return EstimatedCost * 0.08m; // 8% of EstimatedCost
     }
 }

@@ -1,6 +1,6 @@
 namespace assigmentOOP02.route;
 
-public class CompletedShipment:Shipment
+public sealed class CompletedShipment : Shipment
 {
     public DateTime CompletionDate { get; set; }
 
@@ -10,9 +10,20 @@ public class CompletedShipment:Shipment
         CompletionDate = completionDate;
     }
 
+    public override decimal EstimatedCost
+    {
+        get { return DeliveryFee + (Weight * 5); }
+    }
+
     public override void PrintShipment()
     {
-        base.PrintShipment();
+        Console.WriteLine($"[{GetType().Name}]");
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight} KG");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         Console.WriteLine($"Completed On: {CompletionDate.ToShortDateString()}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
     }
 }

@@ -1,9 +1,14 @@
 namespace assigmentOOP02.route;
 
-public class InternationalShipment:Shipment
+public class InternationalShipment : Shipment, ITrackable, IInsurable
 {
     private string _destinationCountry = "Unknown";
     private decimal _customsFee;
+    
+    public virtual void GenerateCustomsReport()
+    {
+        Console.WriteLine($"Generating standard customs report for {DestinationCountry}...");
+    }
 
     public string DestinationCountry
     {
@@ -25,7 +30,6 @@ public class InternationalShipment:Shipment
         }
     }
 
-    // Including CustomsFee in EstimatedCost for international shipments
     public override decimal EstimatedCost
     {
         get { return DeliveryFee + (Weight * 5) + CustomsFee; }
@@ -40,13 +44,24 @@ public class InternationalShipment:Shipment
 
     public override void PrintShipment()
     {
-        base.PrintShipment();
+        Console.WriteLine($"[{GetType().Name}]");
+        Console.WriteLine($"Tracking Code: {TrackingCode}");
+        Console.WriteLine($"Description: {Description}");
+        Console.WriteLine($"Weight: {Weight} KG");
+        Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         Console.WriteLine($"Destination Country: {DestinationCountry}");
         Console.WriteLine($"Customs Fee: {CustomsFee} EGP");
-    }
-    public virtual void GenerateCustomsReport()
-    {
-        Console.WriteLine($"Generating standard customs report for {DestinationCountry}...");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
     }
 
+    public string GetTrackingStatus()
+    {
+        return $"Shipment {TrackingCode} has been Delivered.";
+    }
+
+    public decimal CalculateInsurance()
+    {
+        return EstimatedCost * 0.12m; // 12% of EstimatedCost
+    }
 }
