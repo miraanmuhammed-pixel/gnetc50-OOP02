@@ -1,13 +1,21 @@
 namespace assigmentOOP02.route;
 
-
-
-public abstract class Shipment
+public abstract partial class Shipment
 {
+    // 4. Static Field 
+    public static int TotalShipmentsCreated;
+
     private string _trackingCode = "DEFAULT";
     private string _description = "Unknown";
     private decimal _weight = 1;
     private decimal _deliveryFee = 50;
+
+    // 5. Static Constructor
+    static Shipment()
+    {
+        TotalShipmentsCreated = 0;
+        Console.WriteLine("Shipment System Initialized");
+    }
 
     public string TrackingCode
     {
@@ -69,6 +77,33 @@ public abstract class Shipment
         Weight = weight;
         DeliveryFee = deliveryFee;
         Destination = destination;
+        TrackingStatus = "In Transit"; 
+
+       
+        TotalShipmentsCreated++;
+    }
+
+    // 6. Static Method 
+    public static int GetTotalShipmentsCreated()
+    {
+        return TotalShipmentsCreated;
+    }
+
+    // 1. Object Copying (تتنفذ في الكلاسات الأبناء لأن Shipment عبارة عن abstract)
+    public abstract Shipment CopyShipment();
+
+    // 2. Shallow Copy باستخدام MemberwiseClone
+    public Shipment ShallowCopy()
+    {
+        return (Shipment)this.MemberwiseClone();
+    }
+
+    // 3. Deep Copy 
+    public virtual Shipment DeepCopy()
+    {
+        Shipment cloned = (Shipment)this.MemberwiseClone();
+        cloned.Destination = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+        return cloned;
     }
 
     public void UpdateDeliveryFee(decimal newFee)
@@ -88,11 +123,10 @@ public abstract class Shipment
         if (newWeight > 0 && extraPackingWeight >= 0)
             Weight = newWeight + extraPackingWeight;
     }
+
+    // 10. Partial Method
+    partial void OnTrackingStatusChanged(string newStatus)
+    {
+        Console.WriteLine($"Tracking status changed to: {newStatus}");
+    }
 }
-
-    
-//===
-   
-
-  
-   

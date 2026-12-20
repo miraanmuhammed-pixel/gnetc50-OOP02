@@ -288,5 +288,74 @@ class Program
         }
    
         #endregion
+
+        #region assigment 5 q1
+
+        //a) What happens when you assign one object variable to another object variable?
+//Both variables point to the exact same object in the Heap memory. Only the
+   //memory address (reference) is copied, not the object's actual data
+   
+   // b) Does assigning one object to another create a new object? Explain.
+   //   No, it does not create a new object. No new memory is allocated on the Heap; it only creates another reference variable pointing to the existing object.
+  
+   //c) What is the difference between copying an object and copying its reference?
+   // Copying a reference duplicates the memory address so two variables share one object, whereas copying an object allocates new memory on the Heap and creates a separate duplicate with the same values.
+  
+   
+        #endregion
+
+        #region q2
+
+        // a) What is a Shallow Copy?
+        //  A Shallow Copy creates a new object and copies all value-type fields bit-by-bit, but for reference-type fields, it only copies their memory addresses (references) rather than duplicating the nested objects.
+
+        //b) What is a Deep Copy?
+        // A Deep Copy creates a completely independent duplicate of the original object, including creating new copies of all nested reference-type objects inside it
+        
+        //c) What happens to reference-type members when a Shallow Copy is created?
+        //  Both the original and the copied objects share the exact same nested reference-type objects. Changing a nested object through one copy will affect the other.
+        
+        // d) What happens to reference-type members when a Deep Copy is created?
+        // New, independent instances of the nested reference-type objects are created for the copy, so modifying one will not affect the other
+        
+        // e) Give one situation where Deep Copy would be safer than Shallow Copy.
+        // When cloning a Shipment that contains a DeliveryAddress object so a customer can modify the address for a new order; Deep Copy ensures the original shipment's address is not accidentally overwritten.
+        
+        
+        #endregion
+
+        #region q3 static members
+        //a) What is a static field, and how is it different from an instance field?
+        //  A static field belongs to the class itself and is shared among all instances (stored once in memory), whereas an instance field belongs
+        // to a specific object and each object has its own separate copy.
+
+        //b) What is a static method? Can a static method directly access instance members?
+        // A static method belongs to the class and is called using the class name without creating an object. No, it cannot directly access instance members because it has no this reference pointing to a specific object.
+        
+        //c) What is a static constructor, and when is it executed?
+        // A static constructor is used to initialize static fields or perform one-time setup for a class. It is executed automatically by the CLR only once, right before the first object is created or any static member is accessed.
+        
+        
+        //d) What is a static class? Can you create an object from a static class?
+        // A static class is a class that can only contain static members and cannot be inherited. No, you cannot instantiate (create an object from) a static class using the new keyword.
+
+        #endregion
+
+        #region q4 extension methods
+    //      a) What is an Extension Method?
+    //          An extension method allows you to add new methods to existing types (classes, structs, or interfaces) without modifying their source code, recompiling, or inheriting from them.
+    //      
+    //        b) What keyword must be used in the first parameter of an extension method?
+    //         The this keyword must be used before the type of the first parameter.
+    //
+    //  c) Where must an extension method be declared?
+    //      It must be declared as a static method inside a non-generic, top-level static class.
+    //
+    // d) Can an extension method access private members of the class it extends?
+    //  No, because extension methods are external static methods, they can only access public (or accessible internal) members and cannot access private members.
+
+        
+
+        #endregion
     }
 }

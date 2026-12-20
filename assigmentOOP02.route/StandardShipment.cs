@@ -39,4 +39,10 @@ public class StandardShipment : Shipment, ITrackable, IInsurable
     {
         return EstimatedCost * 0.05m; // 5% of EstimatedCost
     }
+   
+    public override Shipment CopyShipment()
+    {
+        return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
+    }
+
 }

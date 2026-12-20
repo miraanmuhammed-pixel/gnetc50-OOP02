@@ -18,4 +18,5 @@ public struct DeliveryAddress
     {
         return $"{BuildingNumber} {Street}, {City}";
     }
+    public override string ToString() => $"{City}, {Street}";
 }
